@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmament Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-label="Star map of Bible topics"></canvas>
+
+  <header class="brand">
+    <h1>Firmament Explorer</h1>
+    <p>A night sky of Scripture. Every light is a topic.</p>
+  </header>
+
+  <nav class="toolbar" aria-label="Tools">
+    <button data-panel="arrange" title="Change how the lights are arranged">Arrange</button>
+    <button data-panel="layers" title="Show or hide layers">Layers</button>
+    <button id="btn-connect" title="Cycle how links are drawn">Links: selected</button>
+    <button data-panel="guide" title="How to use this map">Guide</button>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search…  (/)" autocomplete="off" aria-label="Search topics">
+      <ul id="results" role="listbox"></ul>
+    </div>
+  </nav>
+
+  <section id="panel-arrange" class="popover" hidden>
+    <h2>Arrange</h2>
+    <label><input type="radio" name="layout" value="clusters" checked> Constellations <small>each layer its own cluster</small></label>
+    <label><input type="radio" name="layout" value="vault"> The vault <small>every light on a dome around you</small></label>
+    <label><input type="radio" name="layout" value="timeline"> Timeline <small>dated people and events, left to right</small></label>
+  </section>
+
+  <section id="panel-layers" class="popover" hidden>
+    <h2>Layers</h2>
+    <div id="layer-list"></div>
+  </section>
+
+  <section id="panel-guide" class="popover wide" hidden>
+    <h2>Guide</h2>
+    <ul class="keys">
+      <li><b>Drag</b> to turn your view. <b>Scroll</b> to fly forward or back.</li>
+      <li><b>W A S D</b> fly · <b>Q E</b> turn · <b>R F</b> rise and sink · <b>Shift</b> faster</li>
+      <li><b>Click</b> a light to open it and fly to it. Links in its card jump to neighbours.</li>
+      <li><b>/</b> search · <b>Esc</b> close · <b>H</b> fly home</li>
+    </ul>
+    <p>Lights are sized by how connected they are. Lines show links between topics; use the Links button to show all, only the selected light's, or none.</p>
+    <p class="fine">An independent, original project. Summaries are short study notes, not Scripture text; always read the passages themselves. Early dates are approximate and often disputed.</p>
+  </section>
+
+  <aside id="card" hidden>
+    <button class="close" aria-label="Close">×</button>
+    <div class="chip" id="card-layer"></div>
+    <h2 id="card-title"></h2>
+    <div class="meta" id="card-meta"></div>
+    <p id="card-summary"></p>
+    <div id="card-refs"></div>
+    <h3>Connected</h3>
+    <div id="card-links"></div>
+  </aside>
+
+  <div class="zoom">
+    <button id="zoom-in" aria-label="Fly closer">+</button>
+    <button id="zoom-out" aria-label="Fly back">−</button>
+    <button id="home" aria-label="Fly home" title="Home (H)">⌂</button>
+  </div>
+
+  <div id="tooltip" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
