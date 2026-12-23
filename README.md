@@ -78,3 +78,7 @@ node tools/check-data.js
 - Summaries are short study notes, not Scripture text. Read the passages themselves.
 - Early dates are approximate, traditional and often disputed. They're there to orient you.
 - The current dataset has 234 topics and about 800 links.
+
+## Bible Timeline
+
+The [`timeline`](timeline/) folder holds a companion app: every chapter of the Bible placed by date. Open `timeline/index.html`.
