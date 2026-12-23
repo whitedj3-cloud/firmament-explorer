@@ -3,7 +3,7 @@
   const model = window.OTNTModel.build(window.OTNT), VERSES = window.VERSES;
   const { books, uses, links, threads } = model;
   const $ = (id) => document.getElementById(id);
-  const stage = $("stage"), sky = $("sky"), ctx = sky.getContext("2d"), labels = $("labels"), tip = $("tip"), card = $("card"), results = $("results"), grid = $("grid");
+  const stage = $("stage"), space = $("space"), view = $("view"), sky = $("sky"), ctx = sky.getContext("2d"), labels = $("labels"), tip = $("tip"), card = $("card"), results = $("results"), grid = $("grid");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const css = getComputedStyle(document.documentElement);
   uses.forEach((u) => { u.hex = css.getPropertyValue(`--${u.colour}`).trim(); });
@@ -57,6 +57,8 @@
   /* ---------- Layout. "along" runs with the books, "across" from one Testament to the other.
      Wide screens put the New Testament on top; tall ones put the Old Testament on the left. ---------- */
   let W = 0, H = 0, tall = false, edge = { ot: 0, nt: 0 };
+  let zoom = 1;            // stretches the map along the books only, so names keep their size
+  const MOST_ZOOM = 16, LEAST_ACROSS = 330;
   const PAD = 10;
   const names = books.map((b) => {
     const n = el("button", { textContent: b.name, className: b.side, title: `${b.name}: ${plural(b.links.length, "link")}` });
@@ -68,13 +70,13 @@
   labels.append(...sideNames, ...names);
 
   function targets() {
-    const length = (tall ? H : W) - PAD * 2 - (tall ? 34 : 0);
+    const span = length() - PAD * 2 - (tall ? 34 : 0);
     for (const side of ["ot", "nt"]) {
-      const list = sides[side], least = tall ? 9 : Math.min(22, length / list.length * 0.72);
+      const list = sides[side], least = tall ? 9 : Math.min(22, span / list.length * 0.72);
       const big = filter && filter.kind === "book" && filter.item.side === side ? filter.item : null;
       const weight = (b) => Math.sqrt(b.lights.length);
       const total = list.reduce((n, b) => n + weight(b), 0);
-      const room = length - least * list.length;
+      const room = span - least * list.length;
       const share = big ? Math.min(0.85, Math.max(0.35, big.lights.length * 0.02)) : 0;
       let at = PAD + (tall ? 34 : 0);
       list.forEach((b) => {
@@ -84,9 +86,19 @@
       });
     }
   }
+  const length = () => tall ? H : W;
+  const scrolled = () => tall ? stage.scrollTop : stage.scrollLeft;
+  const scrollAlong = (v) => { if (tall) stage.scrollTop = v; else stage.scrollLeft = v; };
+  // b.now is the place on the whole map at zoom 1; b.view is where that falls on the screen now.
   function place() {
+    const off = scrolled();
+    if (!tall) {
+      const high = Math.max(H, LEAST_ACROSS);
+      edge = { ot: high - 74 - stage.scrollTop, nt: 84 - stage.scrollTop };
+    }
     books.forEach((b) => {
-      const [at, size] = b.now, n = b.lights.length, pad = Math.min(4, size * 0.12);
+      b.view = [b.now[0] * zoom - off, b.now[1] * zoom];
+      const [at, size] = b.view, n = b.lights.length, pad = Math.min(4, size * 0.12);
       b.lights.forEach((p, i) => { p.along = at + pad + (i + 0.5) / n * (size - pad * 2); });
     });
   }
@@ -99,21 +111,67 @@
       const k = span ? Math.min(1, Math.max(0, (t - t0) / span)) : 1, e = 1 - (1 - k) ** 3;
       books.forEach((b, i) => { b.now = [0, 1].map((j) => start[i][j] + (b.goal[j] - start[i][j]) * e); });
       place();
+      if (zoom > 1 && filter && filter.kind === "book") centre(filter.item.now[0] + filter.item.now[1] / 2);
       writeLabels(k === 1);
       draw();
       if (k < 1) moving = requestAnimationFrame(frame);
     };
     frame(t0);
   }
+  function centre(at) { scrollAlong(at * zoom - length() / 2); place(); }
+  function setSpace() {
+    const across = tall ? W : Math.max(H, LEAST_ACROSS);
+    space.style.width = `${tall ? W : Math.round(W * zoom)}px`;
+    space.style.height = `${tall ? Math.round(H * zoom) : across}px`;
+    $("zoom-out").disabled = $("zoom-fit").disabled = zoom <= 1;
+    $("zoom-in").disabled = zoom >= MOST_ZOOM;
+  }
+  // Zooms about a point on the screen, so what is under the pointer stays there.
+  function setZoom(z, point) {
+    z = Math.max(1, Math.min(MOST_ZOOM, z));
+    const px = point == null ? length() / 2 : point, at = (scrolled() + px) / zoom;
+    if (z === zoom) return;
+    zoom = z;
+    unhover();
+    resize(); // a scroll bar may have come or gone
+    scrollAlong(at * zoom - px);
+    refreshView();
+  }
+  function refreshView() { place(); writeLabels(true); draw(); }
+  let scrolling = false;
+  stage.addEventListener("scroll", () => {
+    if (scrolling) return;
+    scrolling = true;
+    requestAnimationFrame(() => { scrolling = false; unhover(); refreshView(); });
+  }, { passive: true });
+  // Brings both ends of the open link into view, zooming out only if they are too far apart.
+  function reveal(l) {
+    if (zoom <= 1) return;
+    const ends = streams.filter((s) => s.link === l).flatMap((s) => [s.nt, s.ot]).map((p) => p.along);
+    const lo = Math.min(...ends), hi = Math.max(...ends), L = length();
+    if (lo >= 20 && hi <= L - 20) return;
+    const mid = (lo + hi) / 2 + scrolled(), before = zoom;
+    if (hi - lo > L - 60) setZoom(zoom * (L - 60) / (hi - lo));
+    scrollAlong(mid / before * zoom - length() / 2);
+    refreshView();
+  }
   function resize() {
+    const middle = W ? (scrolled() + length() / 2) / (length() * zoom) : 0.5;
+    const box = stage.getBoundingClientRect();
+    tall = box.height > box.width || box.width < 700;
+    stage.classList.toggle("tall", tall);
+    stage.classList.toggle("zoomed", zoom > 1);
     W = stage.clientWidth; H = stage.clientHeight;
     if (!W || !H) return;
-    tall = H > W || W < 700;
-    stage.classList.toggle("tall", tall);
+    setSpace();
+    W = stage.clientWidth; H = stage.clientHeight; // again, now that any scroll bar shows
+    setSpace();
+    view.style.width = `${W}px`; view.style.height = `${H}px`;
+    scrollAlong(middle * length() * zoom - length() / 2);
     const dpr = Math.min(2, devicePixelRatio || 1);
     sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    edge = tall ? { ot: 108, nt: W - 116 } : { ot: H - 74, nt: 84 };
+    if (tall) edge = { ot: 108, nt: W - 116 };
     relayout(false);
   }
 
@@ -121,8 +179,12 @@
   let ticks = [];
   function writeLabels(done) {
     const linked = litBooks();
+    books.forEach((b) => { // a book that runs off the screen keeps its name over the part in view
+      const [at, size] = b.view, a = Math.max(at, 0), z = Math.min(at + size, length());
+      b.mid = z > a ? (a + z) / 2 : at + size / 2;
+    });
     names.forEach((n, i) => {
-      const b = books[i], [at, size] = b.now, mid = at + size / 2, list = sides[b.side], j = list.indexOf(b);
+      const b = books[i], mid = b.mid, off = mid < 0 || mid > length(), list = sides[b.side], j = list.indexOf(b);
       const on = filter && filter.kind === "book" && filter.item === b;
       n.classList.toggle("on", !!on);
       n.classList.toggle("lit", !!linked && linked.has(b));
@@ -136,18 +198,18 @@
         n.style.left = `${mid}px`;
         n.style.right = "";
         n.style.top = `${below ? edge.ot + 24 + row * 21 : edge.nt - 44 - row * 21}px`;
-        const next = (k) => list[k] ? (list[k].now[0] + list[k].now[1] / 2) : null;
+        const next = (k) => list[k] ? list[k].mid : null;
         const l = next(j - 2), r = next(j + 2);
-        const room = Math.min(l == null ? mid * 2 : mid - l, r == null ? (W - mid) * 2 : r - mid);
+        const room = Math.min(l == null ? mid * 2 : mid - l, r == null ? (W - mid) * 2 : r - mid, zoom > 1 ? 2 * Math.min(mid + 30, W - mid + 30) : 999);
         n.textContent = b.name.length * 6.8 + 8 < room ? b.name : b.short;
-        n.hidden = !on && room < 20;
+        n.hidden = off || (!on && room < 20);
       }
     });
     if (tall) { // drop names that would overlap, keeping the lit and larger books
       for (const side of ["ot", "nt"]) {
         const taken = [], rank = (b) => (filter && filter.item === b ? 1e4 : 0) + (linked && linked.has(b) ? 1e3 : 0) + b.lights.length;
         [...sides[side]].sort((a, b) => rank(b) - rank(a)).forEach((b) => {
-          const mid = b.now[0] + b.now[1] / 2, clear = taken.every((t) => Math.abs(t - mid) >= 15);
+          const mid = b.mid, clear = mid >= 0 && mid <= H && taken.every((t) => Math.abs(t - mid) >= 15);
           names[b.index].hidden = !clear;
           if (clear) taken.push(mid);
         });
@@ -158,19 +220,24 @@
     t.style.cssText = tall ? "right:8px;top:4px" : `left:${PAD}px;top:${edge.nt - 24}px`;
     ticks.forEach((n) => n.remove());
     ticks = [];
-    if (!done || !filter || filter.kind !== "book") return;
-    const b = filter.item; // chapter numbers for the open book
-    let last = -99, chapter = 0;
-    b.lights.forEach((p) => {
-      const c = Math.floor(p.ref.from / 1000);
-      if (c === chapter || p.along - last < (tall ? 15 : 22) || b.chapters === 1) return;
-      const n = el("span", { textContent: c });
-      const off = b.side === "ot" ? 14 : -14;
-      if (tall) { n.style.top = `${p.along}px`; n.style.left = `${edge[b.side] + off}px`; }
-      else { n.style.left = `${p.along}px`; n.style.top = `${edge[b.side] + off}px`; }
-      ticks.push(n); last = p.along; chapter = c;
+    if (!done) return;
+    const open = filter && filter.kind === "book" ? filter.item : null, lastOn = { ot: -99, nt: -99 };
+    books.forEach((b) => { // chapter numbers, and verses once there is room, for the open book or when zoomed in
+      if ((b !== open && zoom <= 1) || b.view[0] > length() || b.view[0] + b.view[1] < 0) return;
+      const apart = b.view[1] / Math.max(1, b.lights.length), verses = apart >= (tall ? 17 : 46);
+      let chapter = 0;
+      b.lights.forEach((p) => {
+        const c = Math.floor(p.ref.from / 1000);
+        if (!verses && (c === chapter || b.chapters === 1)) return;
+        if (p.along - lastOn[b.side] < (tall ? 15 : verses ? 44 : 22) || p.along < 6 || p.along > length() - 6) return;
+        const n = el("span", { textContent: !verses ? c : b.chapters === 1 ? p.ref.from % 1000 : `${c}:${p.ref.from % 1000}` });
+        const off = b.side === "ot" ? 14 : -14;
+        if (tall) { n.style.top = `${p.along}px`; n.style.left = `${edge[b.side] + off * (verses ? 1.7 : 1)}px`; }
+        else { n.style.left = `${p.along}px`; n.style.top = `${edge[b.side] + off}px`; }
+        ticks.push(n); lastOn[b.side] = p.along; chapter = c;
+      });
     });
-    if (!tall) sideNames[b.side === "ot" ? 0 : 1].style.display = "none";
+    if (!tall) sideNames.forEach((n, k) => { if (zoom > 1 || (open && open.side === (k ? "nt" : "ot"))) n.style.display = "none"; });
     labels.append(...ticks);
   }
   function litBooks() {
@@ -211,24 +278,25 @@
     ctx.globalCompositeOperation = "lighter";
     const strong = current ? (s) => s.link === current : marked ? (s) => marked.includes(s.link) : null;
     const few = filter ? filter.links.length : links.length;
-    const crowd = Math.max(0.35, Math.min(1, (tall ? H : W) / 1200)); // fewer streams, or more room, let each be brighter
+    const crowd = Math.max(0.35, Math.min(1, length() / 1200)); // fewer streams, or more room, let each be brighter
     const rest = few > 200 ? crowd : few > 60 ? 1.6 * crowd : 2.4;
+    const inView = (p) => p.along > -10 && p.along < length() + 10;
     streams.forEach((s) => {
       const on = lit(s);
       if (strong && strong(s)) return;
       if (!on) { if (!quotesOnly || s.link.quote) stroke(s, 0.035, 0.6); return; }
-      const base = (s.link.quote ? 0.3 : 0.17) * rest * (strong ? 0.32 : 1);
+      const base = (s.link.quote ? 0.3 : 0.17) * rest * (strong ? 0.32 : 1) * (inView(s.nt) || inView(s.ot) ? 1 : 0.15); // passing through
       stroke(s, Math.min(0.85, base), s.link.quote ? 1.1 : 0.8);
     });
+    const mine = strong ? streams.filter(strong) : [], ends = new Set(mine.flatMap((s) => [s.nt, s.ot]));
     if (strong) {
-      const mine = streams.filter(strong);
       mine.forEach((s) => mine.length < 9 ? bundle(s, 1) : stroke(s, 0.85, 1.5));
     }
     if (hover) (hover.link ? [hover] : streams.filter((s) => (s.nt === hover || s.ot === hover) && lit(s))).forEach((s) => stroke(s, 1, 2.4));
     ctx.globalCompositeOperation = "source-over";
 
     for (const side of ["ot", "nt"]) sides[side].forEach((b) => { // the ground each book stands on
-      const [at, size] = b.now, gap = Math.min(1.5, size * 0.1);
+      const [at, size] = b.view, gap = Math.min(1.5, size * 0.1);
       ctx.globalAlpha = b.links.length ? 0.9 : 0.35;
       ctx.fillStyle = filter && filter.item === b ? "#f4d58d" : "#3a4666";
       const [x, y] = xy(at + gap, edge[side] - 1);
@@ -236,8 +304,8 @@
     });
     const alight = new Set(streams.filter(lit).flatMap((s) => [s.nt, s.ot]));
     lights.forEach((p) => {
-      const mine = alight.has(p) ? p.links.filter(shown) : [], on = strong && streams.some((s) => strong(s) && (s.nt === p || s.ot === p));
-      if (!mine.length && !on) return;
+      const mine = alight.has(p) ? p.links.filter(shown) : [], on = ends.has(p);
+      if ((!mine.length && !on) || p.along < -20 || p.along > length() + 20) return;
       const [x, y] = xy(p.along, edge[p.book.side]), r = 1.1 + Math.sqrt(mine.length) * 0.75 + (on || hover === p ? 2.4 : 0);
       ctx.fillStyle = on || hover === p ? "#fffaf0" : p.book.side === "ot" ? "#f4d58d" : "#cfe0ff";
       if (on || mine.length > 3) { ctx.globalAlpha = 0.22; ctx.beginPath(); ctx.arc(x, y, r * 2.4, 0, 7); ctx.fill(); }
@@ -278,7 +346,7 @@
   }
   const arrow = (l) => `${l.nt.label} uses ${l.ot.map((r) => r.label).join(", ")}`;
   sky.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch") return;
+    if (e.pointerType === "touch" || dragged) return;
     const h = under(e, 8);
     if (h !== hover) {
       hover = h;
@@ -292,7 +360,7 @@
       tip.style.top = `${y + 18 + tip.offsetHeight > H ? y - tip.offsetHeight - 12 : y + 18}px`;
     }
   });
-  const unhover = () => { if (hover) { hover = null; tip.hidden = true; queue(); } };
+  function unhover() { if (hover) { hover = null; tip.hidden = true; queue(); } }
   sky.addEventListener("pointerleave", unhover);
   sky.addEventListener("click", (e) => {
     const h = under(e, 22);
@@ -392,6 +460,7 @@
       l.threads.length ? [el("h3", { textContent: l.threads.length > 1 ? "Part of these threads" : "Part of this thread" }), el("div", {}, ...l.threads.map((t) => pill(t.name, () => openThread(t, l), "thread")))] : null
     );
     refresh();
+    reveal(l);
     setHash(l.key);
   }
 
@@ -531,6 +600,7 @@
   function markGrid(o, n) { cells.forEach(([b, x, y]) => b.classList.toggle("on", x === o && y === n)); }
   function showGrid(on) {
     grid.hidden = !on;
+    $("zoom").hidden = on;
     stage.style.visibility = on ? "hidden" : "";
     $("toggle-grid").setAttribute("aria-pressed", String(on));
     $("filter").hidden = on || !filter;
@@ -646,10 +716,53 @@
     }
     if (e.target === input || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "/") { e.preventDefault(); input.focus(); input.select(); }
+    else if (grid.hidden && (e.key === "+" || e.key === "=")) setZoom(zoom * 1.6);
+    else if (grid.hidden && e.key === "-") setZoom(zoom / 1.6);
     else if (grid.hidden && e.key === "ArrowRight") { e.preventDefault(); step(1); }
     else if (grid.hidden && e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
   addEventListener("resize", resize);
+
+  /* ---------- Zooming and moving ---------- */
+  const alongOf = (x, y) => { const box = stage.getBoundingClientRect(); return tall ? y - box.top : x - box.left; };
+  $("zoom-in").onclick = () => setZoom(zoom * 1.6);
+  $("zoom-out").onclick = () => setZoom(zoom / 1.6);
+  $("zoom-fit").onclick = () => setZoom(1);
+  stage.addEventListener("wheel", (e) => {
+    const unit = e.deltaMode === 1 ? 30 : 1;
+    if (e.ctrlKey || e.metaKey) { // a pinch on a trackpad arrives as this too
+      e.preventDefault();
+      setZoom(zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY * unit)) * 0.006), alongOf(e.clientX, e.clientY));
+    } else if (zoom > 1 && !tall && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      e.preventDefault();
+      stage.scrollLeft += e.deltaY * unit;
+    }
+  }, { passive: false });
+
+  let drag = null, dragged = false;
+  sky.addEventListener("pointerdown", (e) => {
+    dragged = false;
+    if (e.pointerType === "mouse" && e.button === 0 && zoom > 1) drag = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+  });
+  addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 4) { dragged = true; stage.classList.add("dragging"); }
+    if (dragged) { stage.scrollLeft = drag.left - dx; stage.scrollTop = drag.top - dy; }
+  });
+  addEventListener("pointerup", () => { drag = null; stage.classList.remove("dragging"); });
+  sky.addEventListener("click", (e) => { if (dragged) e.stopImmediatePropagation(); dragged = false; }, true);
+
+  let pinch = null;
+  const spread = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  stage.addEventListener("touchstart", (e) => { if (e.touches.length === 2) pinch = { d: spread(e.touches), zoom }; }, { passive: true });
+  stage.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();
+    const [a, b] = e.touches;
+    setZoom(pinch.zoom * spread(e.touches) / pinch.d, alongOf((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2));
+  }, { passive: false });
+  stage.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
 
   function openHash() {
     const h = location.hash.slice(1);

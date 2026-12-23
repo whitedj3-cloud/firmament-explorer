@@ -27,9 +27,16 @@
 
   <main>
     <div id="stage">
-      <canvas id="sky" aria-hidden="true"></canvas>
-      <div id="labels"></div>
-      <div id="tip" hidden></div>
+      <div id="space"><div id="view">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div id="labels"></div>
+        <div id="tip" hidden></div>
+      </div></div>
+    </div>
+    <div id="zoom">
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button id="zoom-fit" aria-label="Show the whole map" title="Show the whole map">↔</button>
     </div>
     <div id="grid" tabindex="0" aria-label="Counts for every pair of books" hidden></div>
     <div id="filter" hidden><span></span><button aria-label="Clear the filter">Clear</button></div>
@@ -45,6 +52,8 @@
     <ul>
       <li><b>Open a stream:</b> tap it, or tap the light at either end, to read both passages together.</li>
       <li><b>Open a book:</b> tap its name. It grows, and only its streams stay lit.</li>
+      <li><b>Zoom:</b> use the + and − buttons, pinch, or hold Ctrl and scroll over the map. Names stay the same size, and chapter and verse numbers appear as room allows. ↔ shows everything.</li>
+      <li><b>Move:</b> when zoomed in, scroll, swipe, drag the map or use the scroll bar.</li>
       <li><b>Threads:</b> follow one passage or theme, such as Psalm 110, through the New Testament.</li>
       <li><b>Grid:</b> counts for every pair of books. Tap a number to list the passages.</li>
       <li><b>Step:</b> use Previous and Next, or the left and right arrow keys. With a book, thread or use chosen, they stay within it.</li>

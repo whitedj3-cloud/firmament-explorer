@@ -29,7 +29,10 @@ nav button:hover, nav button[aria-expanded="true"], nav button[aria-pressed="tru
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
 
 main { position: relative; flex: 1; min-height: 0; }
-#stage { position: absolute; inset: 0; }
+#stage { position: absolute; inset: 0; overflow: auto; scrollbar-color: #56648c var(--glass); touch-action: pan-x pan-y; }
+#view { position: sticky; left: 0; top: 0; overflow: hidden; }
+#stage.zoomed #sky { cursor: grab; }
+#stage.dragging #sky { cursor: grabbing; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 #labels button { position: absolute; font-size: 13px; line-height: 16px; white-space: nowrap; color: var(--dim); text-align: center; transform: translateX(-50%); padding: 2px 3px; border-radius: 4px; }
 #labels button:hover { color: var(--ink); background: var(--glass); z-index: 2; }
@@ -42,6 +45,11 @@ main { position: relative; flex: 1; min-height: 0; }
 #labels .side { color: var(--gold); font-size: 14px; transform: none; }
 #tip { position: absolute; z-index: 3; max-width: 300px; padding: 6px 12px; background: var(--glass); border: 1px solid var(--edge); border-radius: 8px; pointer-events: none; font-size: 15px; line-height: 1.35; }
 #tip small { display: block; color: var(--dim); font-size: 14px; }
+
+#zoom { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 4; }
+#zoom button { width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 50%; background: var(--glass); text-align: center; font-size: 20px; }
+#zoom button:hover:enabled { border-color: var(--gold); color: var(--gold); }
+#zoom button:disabled { opacity: .4; cursor: default; }
 
 #grid { position: absolute; inset: 0; overflow: auto; background: var(--bg); padding: 0 14px 14px 0; }
 #grid table { border-collapse: separate; border-spacing: 2px; margin: 0 auto; font-size: 14px; }
@@ -105,6 +113,7 @@ dt { color: var(--gold); } dd { margin: 0 0 8px; }
   #card { left: 0; right: 0; bottom: 0; top: auto; width: auto; height: 46vh; border-radius: 14px 14px 0 0; }
   body.card-open main { margin-bottom: 46vh; }
   #card .bar { margin-bottom: 8px; }
+  #zoom { right: auto; left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); flex-direction: row; }
   #filter { top: 1px; padding: 0 2px 0 10px; gap: 4px; font-size: 14px; max-width: calc(100vw - 206px); }
   #filter span { overflow: hidden; text-overflow: ellipsis; }
   #filter button { padding: 0 8px; }

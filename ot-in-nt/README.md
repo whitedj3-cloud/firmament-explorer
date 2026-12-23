@@ -13,6 +13,8 @@ Double-click `index.html`. Nothing needs installing. On Windows, double-click `M
 | Action | How |
 | --- | --- |
 | Open a link | Tap a stream or the light at either end, or search for a verse or word |
+| Zoom | + and −, pinch, or Ctrl and scroll over the map; ↔ shows everything |
+| Move when zoomed in | Scroll, swipe, drag or use the scroll bar |
 | Open a book | Tap its name; it grows and only its streams stay lit |
 | Follow one passage or theme, such as Psalm 110 | Threads |
 | See how texts are used (fulfilment, pattern, teaching and so on) | Uses |
