@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bible Timeline</title>
+  <meta name="claude:search" content="An interactive Bible timeline on a night sky. Every chapter of Scripture appears as a light at its own date, with the reason for that date and what else was happening at the same time. Books that tell the same event flow together as streams. Swipe or scroll through time, line up the books in rows, filter by book, jump between eras, or look up a passage.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bible Timeline</h1>
+    <nav aria-label="Tools">
+      <button id="toggle-rows" aria-pressed="false" title="Give each book its own row">By book</button>
+      <button data-panel="books" aria-expanded="false">Books</button>
+      <button data-panel="eras" aria-expanded="false">Eras</button>
+      <button id="toggle-people" aria-pressed="true">People</button>
+      <button data-panel="guide" aria-expanded="false">Guide</button>
+    </nav>
+    <div class="search">
+      <input id="search" type="search" placeholder="Passage or word, e.g. Isaiah 6" autocomplete="off" aria-label="Find a passage, person or word">
+      <ul id="results" hidden></ul>
+    </div>
+  </header>
+
+  <main>
+    <div id="scroller" tabindex="0" aria-label="Timeline. Scroll sideways to move through time.">
+      <div id="track">
+        <div id="eras"></div>
+        <div id="sky"></div>
+        <div id="axis"></div>
+        <div id="world"></div>
+        <div id="people"></div>
+      </div>
+    </div>
+    <div class="zoom">
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out">−</button>
+      <button id="zoom-fit" aria-label="Show the whole timeline" title="Show the whole timeline">↔</button>
+    </div>
+    <div id="filter" hidden><span></span><button aria-label="Clear the book filter">Clear</button></div>
+  </main>
+
+  <section id="panel-books" class="panel" aria-label="Books" hidden></section>
+  <section id="panel-eras" class="panel" aria-label="Eras" hidden></section>
+  <section id="panel-guide" class="panel" aria-label="Guide" hidden>
+    <h2>Guide</h2>
+    <p>Every light is a passage, placed at its own date. Together they cover all 1,189 chapters of the Bible.</p>
+    <ul>
+      <li><b>Move:</b> swipe, drag or scroll.</li>
+      <li><b>Zoom:</b> pinch, use the + and − buttons, or hold Ctrl and scroll.</li>
+      <li><b>Open:</b> tap a light to see why it sits there and what else belongs to the same time.</li>
+      <li><b>Streams:</b> where several books tell the same event, their streams meet at the light you opened. Tap a reference to switch accounts.</li>
+      <li><b>By book:</b> gives each book its own row, lined up by date.</li>
+      <li><b>Step:</b> use Previous and Next, or the left and right arrow keys.</li>
+      <li><b>Find:</b> type a reference such as <i>2 Sam 7:12</i>, or a word. Press / to jump to the box.</li>
+    </ul>
+    <h3>How passages are dated</h3>
+    <p>Stories sit at the time they describe. Laws, prophecies, songs and letters sit when they were given or written.</p>
+    <dl id="basis-list"></dl>
+    <p>Dates follow a traditional framework: the Hebrew genealogies, an exodus in 1446 BC, and the crucifixion in AD 30. Where scholars commonly differ, the note says so. Early dates are especially uncertain.</p>
+    <p>Spacing is not to scale. Busy years are stretched and quiet centuries are squeezed, so each passage can be read.</p>
+    <p class="fine">An independent project with its own notes, inspired by The Anselm Project's Timeline. Notes are study aids, not Scripture.</p>
+  </section>
+
+  <aside id="card" aria-live="polite" hidden></aside>
+
+  <script src="data.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
