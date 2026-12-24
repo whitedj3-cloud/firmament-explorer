@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Old Testament in the New</title>
+  <meta name="claude:search" content="An interactive map of how the New Testament uses the Old. Every quotation and allusion is a coloured stream on a night sky, joining an Old Testament book to a New Testament one. Tap a stream to read both passages side by side with a note on how the text is used. Follow threads such as Psalm 110 or the suffering servant, open one book, or see the counts in a grid.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>The Old Testament in the New</h1>
+    <nav aria-label="Tools">
+      <button id="toggle-quotes" aria-pressed="false" title="Hide allusions and show quotations only">Quotations only</button>
+      <button id="toggle-grid" aria-pressed="false" title="Show counts for every pair of books">Grid</button>
+      <button data-panel="uses" aria-expanded="false">Uses</button>
+      <button data-panel="threads" aria-expanded="false">Threads</button>
+      <button data-panel="most" aria-expanded="false">Most used</button>
+      <button data-panel="books" aria-expanded="false">Books</button>
+      <button data-panel="guide" aria-expanded="false">Guide</button>
+    </nav>
+    <div class="search">
+      <input id="search" type="search" placeholder="Verse or word, e.g. Isaiah 53" autocomplete="off" aria-label="Find a verse, book, thread or word">
+      <ul id="results" hidden></ul>
+    </div>
+  </header>
+
+  <main>
+    <div id="stage">
+      <div id="space"><div id="view">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <div id="labels"></div>
+        <div id="tip" hidden></div>
+      </div></div>
+    </div>
+    <div id="zoom">
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button id="zoom-fit" aria-label="Show the whole map" title="Show the whole map">↔</button>
+    </div>
+    <div id="grid" tabindex="0" aria-label="Counts for every pair of books" hidden></div>
+    <div id="filter" hidden><span></span><button aria-label="Clear the filter">Clear</button></div>
+  </main>
+
+  <section id="panel-uses" class="panel" aria-label="Uses" hidden></section>
+  <section id="panel-threads" class="panel" aria-label="Threads" hidden></section>
+  <section id="panel-most" class="panel" aria-label="Most used" hidden></section>
+  <section id="panel-books" class="panel" aria-label="Books" hidden></section>
+  <section id="panel-guide" class="panel" aria-label="Guide" hidden>
+    <h2>Guide</h2>
+    <p>Old Testament books run along one side and New Testament books along the other. Each stream joins a New Testament passage to an Old Testament passage that it uses. The colour shows how it is used.</p>
+    <ul>
+      <li><b>Open a stream:</b> tap it, or tap the light at either end, to read both passages together.</li>
+      <li><b>Open a book:</b> tap its name. It grows, and only its streams stay lit.</li>
+      <li><b>Zoom:</b> use the + and − buttons, pinch, or hold Ctrl and scroll over the map. Names stay the same size, and chapter and verse numbers appear as room allows. ↔ shows everything.</li>
+      <li><b>Move:</b> when zoomed in, scroll, swipe, drag the map or use the scroll bar.</li>
+      <li><b>Threads:</b> follow one passage or theme, such as Psalm 110, through the New Testament.</li>
+      <li><b>Grid:</b> counts for every pair of books. Tap a number to list the passages.</li>
+      <li><b>Step:</b> use Previous and Next, or the left and right arrow keys. With a book, thread or use chosen, they stay within it.</li>
+      <li><b>Find:</b> type a verse such as <i>Rom 9</i>, or a word. Press / to jump to the box.</li>
+    </ul>
+    <h3>Quotation or allusion?</h3>
+    <p>A <b>quotation</b> repeats or closely follows the Old Testament wording, with or without "it is written". An <b>allusion</b> is an echo of an event, picture or phrase. Brighter streams are quotations.</p>
+    <p>Lists differ, because the line between the two is a judgement. Revelation never introduces a quotation, so its quotations here are places where the wording is very close. The allusions are a selection, not a complete list.</p>
+    <h3>How the uses are sorted</h3>
+    <dl id="use-list"></dl>
+    <p>Many passages fit more than one group. Each has been given the one that seems strongest.</p>
+    <h3>Why the words sometimes differ</h3>
+    <p>New Testament writers often used the Greek translation of the Old Testament, made before the time of Christ, while English Old Testaments follow the Hebrew. They also shortened and combined texts. Where it matters, the card says so. Words shared by both passages in English are shown in gold.</p>
+    <p class="fine">Scripture is from the Berean Standard Bible, which is in the public domain. Links open the ESV. References were compared with the cross-reference data from openbible.info (CC BY). Notes are short study aids; check a fuller source before quoting them. An independent project and a companion to the Bible Timeline.</p>
+  </section>
+
+  <aside id="card" aria-live="polite" hidden></aside>
+
+  <script src="data.js"></script>
+  <script src="text.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
