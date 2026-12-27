@@ -98,7 +98,14 @@
       });
     });
 
-    const realms = rows(data.realms).map(([era, name, colour, label, shape]) => ({ era, name, colour: +colour, label: point(label), shape: shape[0] === "=" ? shape.slice(1) : null, points: shape[0] === "=" ? null : shape.trim().split(/\s+/).map(point) }));
+    const borders = Object.fromEntries(rows(data.borders).map(([name, pts]) => [name, pts.trim().split(/\s+/).map(point)]));
+    const outline = (text) => text.trim().split(/\s+/).flatMap((t) => {
+      if (t[0] !== "~") return [point(t)];
+      const back = t.endsWith("-"), line = borders[t.slice(1, back ? -1 : undefined)];
+      if (!line) throw new Error(`No border called "${t}"`);
+      return back ? [...line].reverse() : line;
+    }).filter((p, i, all) => !i || p.join() !== all[i - 1].join());
+    const realms = rows(data.realms).map(([era, name, colour, label, shape]) => ({ era, name, colour: +colour, label: point(label), shape: shape[0] === "=" ? shape.slice(1) : null, points: shape[0] === "=" ? null : outline(shape) }));
     const eras = rows(data.eras).map(([id, name, dates, view, passages, about], index) => {
       const spans = passages ? passages.split(";").map((t) => { const [, b, from, to] = /^(\w+) (\d+)(?:-(\d+))?$/.exec(t); return { book: byId[b], from: +from, to: +(to || from) }; }) : [];
       const has = (r) => spans.some((s) => s.book === r.book && r.chapter >= s.from && r.chapter <= s.to);

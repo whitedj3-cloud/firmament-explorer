@@ -321,101 +321,140 @@ galatia|32.9,39.4
 eras: `
 patriarchs|Abraham's family|about 2100–1800 BC|world|Gen 1-50;Job 1-42|God calls Abraham from Ur to Canaan and promises him a land, a people and a blessing for all nations. The family lives in tents along the hill road from Shechem to Beersheba, and famine takes them down to Egypt.
 exodus|Exodus and wilderness|1446–1406 BC|world|Exod 1-40;Lev 1-27;Num 1-36;Deut 1-34|Egypt is the great power. God brings Israel out, meets them at Sinai and leads them for forty years to the edge of Canaan. The dates follow 1 Kings 6:1. Many scholars place the exodus about 1260 BC instead.
-tribes|The twelve tribes|about 1400–1050 BC|land|Josh 1-24;Judg 1-21;Ruth 1-4;1Sam 1-8|Joshua divides the land among the tribes. Levi has towns instead of a territory, and Joseph's family counts as two tribes, Ephraim and Manasseh. Much of the land, above all the coast, stayed in other hands.
+tribes|The twelve tribes|about 1400–1050 BC|land|Josh 1-24;Judg 1-21;Ruth 1-4;1Sam 1-8|Joshua divides the land among the tribes. Levi has towns instead of a territory, and Joseph's family counts as two tribes, Ephraim and Manasseh. Borders follow the boundary and town lists in Joshua 13–19. Manasseh also held towns inside Issachar and Asher, and some towns are listed under two tribes. Much of the land, above all the coast, stayed in other hands.
 kingdom|Saul, David and Solomon|1050–930 BC|world|1Sam 9-31;2Sam 1-24;1Kgs 1-11;1Chr 1-29;2Chr 1-9;Prov 1-31;Eccl 1-12;Song 1-8|David takes Jerusalem and unites the tribes. Solomon builds the temple and rules or receives tribute from the border of Egypt to the Euphrates.
-divided|Two kingdoms|930–722 BC|land|1Kgs 12-22;2Kgs 1-17;2Chr 10-28;Hos 1-14;Amos 1-9;Jonah 1-4;Isa 1-12;Mic 1-7|Ten tribes break away under Jeroboam. Israel is ruled from Samaria in the end, and Judah from Jerusalem. Elijah, Elisha, Amos and Hosea speak to the north before Assyria destroys it.
+divided|Two kingdoms|930–722 BC|land|1Kgs 12-22;2Kgs 1-17;2Chr 10-28;Hos 1-14;Amos 1-9;Jonah 1-4;Isa 1-12;Mic 1-7|Ten tribes break away under Jeroboam. Israel is ruled from Samaria in the end, and Judah from Jerusalem. Elijah, Elisha, Amos and Hosea speak to the north before Assyria destroys it. The map shows about 845 BC, just after Moab and Edom broke free (2 Kings 3 and 8).
 assyria|Assyria's empire|722–612 BC|world|2Kgs 18-23;2Chr 29-35;Isa 13-39;Nah 1-3;Zeph 1-3|Judah stands alone. Sennacherib takes its towns in 701 BC, but Jerusalem is spared. The map shows Assyria near its widest, about 660 BC, when it had reached Thebes.
 babylon|Babylon and the exile|605–539 BC|world|2Kgs 24-25;2Chr 36;Jer 1-52;Lam 1-5;Ezek 1-48;Dan 1-5;Hab 1-3;Obad 1;Isa 40-55|Nebuchadnezzar destroys Jerusalem and the temple in 586 BC. Ezekiel and Daniel speak for God among the exiles, and Jeremiah among those left behind.
 persia|Persia and the return|539–332 BC|world|Ezra 1-10;Neh 1-13;Esth 1-10;Dan 6-12;Hag 1-2;Zech 1-14;Mal 1-4;Isa 56-66|Cyrus lets the exiles go home. The temple is finished in 516 BC, and Nehemiah rebuilds Jerusalem's wall in 445 BC. Judah is a small province in the largest empire yet seen.
 greece|Alexander and after|332–167 BC|world|Dan 7-12|Alexander takes the Persian empire in a few years, and Greek spreads as the common language. After his death his generals divide it. The Ptolemies of Egypt and then the Seleucids of Syria rule Judea. Daniel 8 and 11 speak of these kings.
-maccabees|The Maccabees|167–63 BC|land||Antiochus IV defiles the temple. Judas Maccabeus and his family win it back, and their descendants, the Hasmoneans, build an independent kingdom. The map shows it at its widest, about 90 BC. No Bible book is set in these years.
+maccabees|The Maccabees|167–63 BC|land||Antiochus IV defiles the temple. Judas Maccabeus and his family win it back, and their descendants, the Hasmoneans, build an independent kingdom. The map shows it at its widest, about 76 BC, under Alexander Jannaeus. No Bible book is set in these years.
 herod|Herod the Great|37–4 BC|land|Matt 1-2;Luke 1-2|Rome makes Herod king of the Jews. He rebuilds the temple, and Jesus is born near the end of his reign.
 jesus|The ministry of Jesus|about AD 27–30|land|Matt 3-28;Mark 1-16;Luke 3-24;John 1-21|Herod's kingdom has been divided. Pontius Pilate governs Judea and Samaria for Rome. Herod Antipas rules Galilee and Perea, and his brother Philip rules the north-east.
-church|The early church|AD 30–100|world|Acts 1-28;Rom 1-16;1Cor 1-16;2Cor 1-13;Gal 1-6;Eph 1-6;Phil 1-4;Col 1-4;1Thess 1-5;2Thess 1-3;1Tim 1-6;2Tim 1-4;Titus 1-3;Phlm 1;Heb 1-13;Jas 1-5;1Pet 1-5;2Pet 1-3;1John 1-5;2John 1;3John 1;Jude 1;Rev 1-22|The gospel goes out from Jerusalem to Rome along Roman roads and sea lanes. The map shows the main provinces named in the New Testament.
+church|The early church|AD 30–100|world|Acts 1-28;Rom 1-16;1Cor 1-16;2Cor 1-13;Gal 1-6;Eph 1-6;Phil 1-4;Col 1-4;1Thess 1-5;2Thess 1-3;1Tim 1-6;2Tim 1-4;Titus 1-3;Phlm 1;Heb 1-13;Jas 1-5;1Pet 1-5;2Pet 1-3;1John 1-5;2John 1;3John 1;Jude 1;Rev 1-22|The gospel goes out from Jerusalem to Rome along Roman roads and sea lanes. The map shows the main provinces as they stood about AD 60.
+`,
+
+/* Borders shared by two or more lands, so that neighbours always meet.  name | lon,lat pairs
+   A land's outline uses one as ~name, or ~name- to run it backwards. */
+borders: `
+judah-north|35.54,31.765 35.50,31.815 35.361,31.814 35.27,31.772 35.236,31.766 35.226,31.769 35.197,31.793 35.144,31.796 35.104,31.814
+judah-dan|35.104,31.814 35.051,31.786 34.99,31.758 34.94,31.778 34.91,31.79 34.852,31.784 34.812,31.822 34.775,31.828 34.746,31.875 34.55,31.95
+dan-ephraim|34.55,32.14 34.77,32.12 34.93,32.115 34.98,32.10 35.02,32.0 35.03,31.93 35.0,31.90 34.90,31.88 34.905,31.845 34.95,31.85 34.96,31.882 35.0,31.886 35.084,31.888
+benjamin-north|35.084,31.888 35.115,31.88 35.19,31.89 35.205,31.965 35.24,31.975 35.31,31.965 35.36,31.93 35.42,31.888 35.545,31.88
+ephraim-north|34.55,32.14 34.77,32.12 34.895,32.127 35.05,32.15 35.225,32.107 35.267,32.177 35.371,32.18 35.385,32.13 35.43,32.0 35.45,31.91 35.545,31.90
+manasseh-north|34.75,32.62 34.95,32.64 35.10,32.62 35.20,32.52 35.28,32.44 35.34,32.45 35.40,32.46 35.47,32.42 35.55,32.35
+issachar-north|35.20,32.60 35.30,32.69 35.36,32.715 35.42,32.708 35.575,32.705
+zebulun-west|35.10,32.62 35.09,32.70 35.17,32.755 35.20,32.81 35.30,32.87
+zebulun-east|35.36,32.715 35.38,32.80 35.30,32.87
+asher-east|35.30,32.87 35.27,33.05 35.32,33.27
+huleh|35.55,33.27 35.62,33.2 35.61,33.0 35.625,32.9 35.61,32.75 35.575,32.705
+gad-north|35.61,32.75 35.65,32.73 35.65,32.23 35.69,32.205 35.85,32.35 35.95,32.52 36.05,32.54 36.10,32.45
+reuben-north|35.545,31.80 35.64,31.798 35.70,31.805 35.80,31.815 35.90,31.80
+arnon|35.573,31.466 35.68,31.455 35.82,31.465 35.97,31.47
+ammon-west|36.10,32.45 36.0,32.2 35.90,32.05 35.87,31.93 35.90,31.80 35.97,31.70 35.97,31.47
+moab-south|35.45,31.03 35.55,30.97 35.75,30.93 35.95,30.95
+judah-south|33.75,31.2 34.0,30.9 34.33,30.68 34.42,30.57 34.52,30.57 34.85,30.76 35.13,30.90 35.38,31.0
+israel-judah|34.75,32.05 34.90,31.97 34.96,31.87 35.07,31.89 35.20,31.90 35.29,31.885 35.36,31.83 35.545,31.80
+philistia-east|34.55,32.05 34.75,32.05 34.82,31.92 34.87,31.80 34.83,31.62 34.68,31.47 34.45,31.25 34.2,31.15
+philistia-israel|34.75,32.05 34.90,31.97
+edom-west|35.38,31.0 35.24,30.7 35.12,30.2 34.95,29.5
+israel-tyre|34.95,32.98 35.12,33.05 35.32,33.12 35.45,33.27 35.70,33.33
+halys|36.0,41.8 34.9,41.0 34.1,40.2 33.4,39.4 34.0,38.8 34.6,38.4
+macedonia-thrace|22.1,42.05 23.6,41.6 24.5,41.5 24.75,40.75
+macedonia-achaia|19.1,40.4 20.3,40.3 21.2,39.9 22.0,39.85 22.9,39.95
+asia-lycia|28.5,36.75 29.3,37.3 30.0,37.35 30.3,37.6
+asia-galatia|30.9,40.0 31.1,39.2 30.7,38.5 30.4,38.3 30.3,37.6
+bithynia-south|27.9,40.3 28.9,40.3 30.9,40.0 32.7,40.3 34.0,41.0 35.0,41.35 35.6,41.1
+galatia-lycia|30.3,37.6 31.0,37.3 31.7,37.1 32.0,37.0
+galatia-cilicia|32.0,37.0 32.5,37.0 33.7,37.3
+galatia-cappadocia|35.6,41.1 35.3,40.4 34.9,39.8 34.2,39.3 34.0,38.4 33.7,37.3
+cappadocia-cilicia|33.7,37.3 35.0,37.5 36.5,37.4 37.5,37.9 38.5,38.0
 `,
 
 /* Lands in each era. Borders are approximate; ancient borders were rarely fixed lines.
+   The tribes follow Joshua 13-19; the lands of Jesus' day and the provinces follow the Ancient World Mapping Center.
    era | name | colour 1-8 | label lon,lat | outline as lon,lat pairs, or =name for a shape in lines.js */
 realms: `
-patriarchs|Egypt|3|30.9,28.0|29.0,31.4 32.6,31.4 32.6,30.0 33.0,28.5 33.6,26.5 33.6,24.0 32.4,24.0 31.6,26.5 30.0,28.0 28.8,30.4
+patriarchs|Egypt|3|30.9,27.4|29.0,31.4 32.6,31.4 32.6,30.0 33.0,28.5 33.6,26.5 33.8,24.0 32.6,21.5 31.4,21.5 32.0,24.0 31.6,26.5 30.0,28.0 28.8,30.4
 patriarchs|Canaan|1|35.15,32.0|34.2,31.2 34.9,30.9 35.4,31.0 35.55,31.8 35.6,33.2 35.9,34.0 36.0,34.7 35.6,34.8 34.6,32.4
 patriarchs|Sumer and Akkad|5|45.2,32.0|43.2,33.8 44.6,33.9 46.2,32.8 47.6,31.6 48.2,30.4 47.4,30.2 45.6,30.6 44.0,31.6 43.0,32.8
 patriarchs|Elam|6|49.6,31.6|47.2,33.4 49.0,33.4 52.6,30.6 52.0,28.8 50.2,29.8 48.4,31.0 47.4,32.2
 patriarchs|Paddan-aram|4|39.2,36.4|37.8,37.2 40.6,37.2 41.2,36.4 40.4,35.4 38.8,35.8 37.8,36.2
 exodus|Egypt|3|30.9,28.0|28.4,31.6 32.6,31.4 34.2,31.3 34.0,30.2 32.8,29.6 33.6,28.0 35.4,24.0 37.0,20.4 32.8,18.6 30.6,19.6 30.4,22.0 31.6,25.0 29.8,28.0 28.4,30.4
-exodus|Canaanite cities|1|35.2,32.6|34.2,31.2 34.9,30.9 35.4,31.0 35.55,31.8 35.6,33.2 35.9,34.0 36.0,34.7 35.6,34.8 34.6,32.4
+exodus|Canaan (under Egypt)|1|35.2,32.6|34.2,31.2 34.9,30.9 35.4,31.0 35.55,31.8 35.6,33.2 35.9,34.0 36.0,34.7 35.6,34.8 34.6,32.4
 exodus|Hittites|6|34.4,39.2|29.5,39.4 31.6,40.8 35.4,41.2 38.2,40.0 38.2,37.4 36.4,36.6 34.0,36.6 31.0,37.6
 exodus|Mitanni|4|40.4,36.2|36.4,36.4 38.0,37.6 41.0,38.0 44.4,37.2 44.6,35.4 42.0,34.6 39.0,35.0 36.8,35.0
 exodus|Babylonia|5|45.0,32.2|42.4,34.2 44.8,34.4 46.4,32.8 48.2,30.4 47.4,30.0 45.4,30.4 43.4,31.8
 exodus|Midian|8|36.2,28.4|34.9,29.6 35.8,29.8 37.4,29.0 37.6,27.0 36.2,26.6 35.0,28.0
-tribes|Asher|5|35.17,33.0|34.7,32.6 34.95,32.62 35.1,32.62 35.1,32.7 35.15,32.8 35.3,32.87 35.27,33.05 35.32,33.27 35.4,33.5 35.1,33.55 34.9,33.1
-tribes|Naphtali|2|35.45,32.98|35.57,32.68 35.39,32.69 35.38,32.8 35.3,32.87 35.27,33.05 35.32,33.27 35.55,33.27 35.62,33.2 35.61,33.0 35.64,32.9 35.62,32.75
-tribes|Dan (later)|6|36.0,33.3|35.55,33.27 35.72,33.32 35.72,33.2 35.62,33.2
-tribes|Zebulun|1|35.25,32.76|35.1,32.62 35.2,32.53 35.2,32.6 35.3,32.68 35.39,32.69 35.38,32.8 35.3,32.87 35.15,32.8 35.1,32.7
-tribes|Issachar|4|35.43,32.58|35.55,32.35 35.47,32.42 35.35,32.5 35.2,32.53 35.2,32.6 35.3,32.68 35.39,32.69 35.57,32.68 35.56,32.5
-tribes|Manasseh (west)|3|35.18,32.33|34.6,32.2 35.0,32.13 35.22,32.12 35.3,32.18 35.37,32.17 35.39,32.12 35.47,31.97 35.54,31.95 35.55,32.1 35.55,32.35 35.47,32.42 35.35,32.5 35.2,32.53 35.1,32.62 34.95,32.62 34.7,32.6
-tribes|Manasseh (east)|3|36.13,32.72|35.62,33.2 35.72,33.2 35.85,33.3 36.1,33.1 36.6,32.75 36.5,32.5 36.0,32.35 35.75,32.38 35.56,32.5 35.57,32.68 35.62,32.75 35.64,32.9 35.61,33.0
-tribes|Ephraim|1|35.2,32.03|35.54,31.95 35.47,31.97 35.39,32.12 35.37,32.17 35.3,32.18 35.22,32.12 35.0,32.13 34.8,32.17 34.8,32.12 34.97,32.06 35.06,31.88 35.22,31.94 35.4,31.93 35.54,31.93
-tribes|Dan|6|34.88,31.95|35.1,31.8 34.98,31.75 34.85,31.79 34.74,31.87 34.5,31.9 34.5,32.2 34.8,32.17 34.8,32.12 34.97,32.06 35.06,31.88
-tribes|Benjamin|7|35.3,31.87|35.53,31.77 35.5,31.81 35.23,31.77 35.1,31.8 35.06,31.88 35.22,31.94 35.4,31.93 35.54,31.93
-tribes|Judah|2|35.05,31.53|35.53,31.77 35.5,31.81 35.23,31.77 35.1,31.8 34.98,31.75 34.85,31.79 34.74,31.87 34.5,31.9 34.0,31.4 33.7,31.2 33.85,30.9 34.42,30.6 35.2,30.9 35.42,31.05 35.48,31.4
-tribes|Simeon|5|34.78,31.22|34.45,31.35 34.7,31.42 35.0,31.36 35.1,31.2 34.9,31.05 34.5,31.1
-tribes|Gad|4|35.72,32.1|35.56,32.5 35.75,32.38 36.0,32.35 35.98,32.1 35.85,32.0 35.85,31.85 35.7,31.83 35.54,31.8 35.54,31.93 35.55,32.1 35.55,32.35
-tribes|Reuben|1|35.76,31.65|35.54,31.8 35.7,31.83 35.85,31.85 36.0,31.7 35.95,31.47 35.75,31.46 35.573,31.466 35.54,31.6
-tribes|Moab|8|35.78,31.18|35.573,31.466 35.75,31.46 35.95,31.47 36.05,31.2 35.95,30.95 35.7,30.93 35.47,30.98 35.53,31.2
-tribes|Ammon|8|36.12,31.93|35.85,31.85 35.85,32.0 35.98,32.1 36.1,32.2 36.4,32.0 36.3,31.7 36.0,31.7
-tribes|Edom|8|35.55,30.55|35.47,30.98 35.7,30.93 35.95,30.95 35.9,30.5 35.6,29.9 35.2,29.6 35.0,29.5 35.1,30.0 35.2,30.5 35.25,30.8
-kingdom|Israel|2|35.2,31.95|34.5,32.0 34.8,31.85 34.85,31.65 34.7,31.45 34.4,31.2 33.9,31.0 34.42,30.6 35.0,29.5 35.2,30.5 35.42,31.05 35.573,31.466 35.95,31.47 36.0,31.7 35.85,31.85 35.98,32.1 36.0,32.35 36.5,32.5 36.6,32.75 36.1,33.1 35.72,33.32 35.32,33.27 35.1,33.05 34.8,32.6
-kingdom|Under tribute|4|37.6,34.2|35.0,29.5 35.2,30.5 35.42,31.05 35.573,31.466 35.95,31.47 36.0,31.7 35.85,31.85 35.98,32.1 36.0,32.35 36.5,32.5 36.6,32.75 36.1,33.1 35.72,33.32 36.0,34.0 36.4,34.6 36.8,35.4 38.2,36.0 39.1,35.9 39.6,35.2 38.6,34.2 37.6,33.2 37.0,32.0 36.6,30.8 35.9,29.8
-kingdom|Philistia|6|34.5,31.55|34.3,31.95 34.74,31.87 34.85,31.79 34.85,31.65 34.7,31.45 34.4,31.2 34.0,31.3
-kingdom|Phoenicia|5|35.45,33.75|34.9,33.05 35.1,33.05 35.32,33.27 35.72,33.32 36.0,34.0 36.2,34.7 35.6,34.7
+tribes|Asher|5|35.17,33.0|34.75,32.62 34.95,32.64 ~zebulun-west ~asher-east 35.4,33.6 35.1,33.6 34.9,33.1
+tribes|Naphtali|2|35.45,32.98|35.575,32.705 35.42,32.708 ~zebulun-east ~asher-east 35.55,33.27 ~huleh
+tribes|Dan (later)|6|36.0,33.3|35.55,33.27 35.72,33.33 35.72,33.2 35.62,33.2
+tribes|Zebulun|1|35.25,32.76|~zebulun-west ~zebulun-east- 35.30,32.69 35.20,32.60 35.20,32.52
+tribes|Issachar|4|35.43,32.58|35.55,32.35 35.47,32.42 35.40,32.46 35.34,32.45 35.28,32.44 35.20,32.52 ~issachar-north 35.56,32.5
+tribes|Manasseh (west)|3|35.18,32.33|~ephraim-north 35.55,32.1 ~manasseh-north-
+tribes|Manasseh (east)|3|36.17,32.75|35.72,33.2 35.85,33.3 36.1,33.1 36.5,32.9 36.8,32.65 36.75,32.42 36.3,32.4 ~gad-north- 35.625,32.9 35.61,33.0 35.62,33.2
+tribes|Ephraim|1|35.2,32.03|~ephraim-north ~benjamin-north- 35.0,31.886 34.96,31.882 34.95,31.85 34.905,31.845 34.90,31.88 35.0,31.90 35.03,31.93 35.02,32.0 34.98,32.10 34.93,32.115 34.77,32.12
+tribes|Dan|6|34.86,31.98|~judah-dan ~dan-ephraim
+tribes|Benjamin|7|35.3,31.87|~judah-north ~benjamin-north
+tribes|Judah|2|35.05,31.55|~judah-north ~judah-dan 34.0,31.5 ~judah-south 35.45,31.03 35.48,31.4
+tribes|Simeon|5|34.78,31.22|34.35,31.45 34.45,31.5 34.7,31.42 35.0,31.36 35.12,31.25 35.05,31.1 34.85,31.0 34.45,30.97 34.3,31.15
+tribes|Gad|4|35.75,32.12|~gad-north 36.0,32.2 35.90,32.05 35.87,31.93 ~reuben-north- 35.545,31.88 35.55,32.1 35.55,32.35 35.56,32.5 35.575,32.705
+tribes|Reuben|1|35.76,31.65|~reuben-north 35.97,31.70 ~arnon- 35.54,31.6
+tribes|Moab|8|35.78,31.2|~arnon 36.1,31.2 ~moab-south- 35.5,31.25
+tribes|Ammon|8|36.17,31.93|~ammon-west 36.3,31.6 36.45,31.95 36.3,32.35
+tribes|Edom|8|35.55,30.55|~moab-south 35.9,30.4 35.6,29.8 35.2,29.5 ~edom-west-
+kingdom|Israel|2|35.2,32.2|34.75,32.05 34.82,31.92 34.87,31.80 34.83,31.62 34.68,31.47 34.45,31.25 34.2,31.15 33.8,31.1 34.0,30.9 34.33,30.68 34.42,30.57 34.95,29.5 35.12,30.2 35.24,30.7 35.38,31.0 ~arnon 35.97,31.70 35.90,31.80 35.87,31.93 35.90,32.05 36.0,32.2 36.10,32.45 36.3,32.4 36.75,32.42 36.8,32.65 36.5,32.9 36.1,33.1 ~israel-tyre- 34.8,32.7 34.55,32.05
+kingdom|Under tribute|4|37.6,34.2|34.95,29.5 35.12,30.2 35.24,30.7 35.38,31.0 ~arnon 35.97,31.70 35.90,31.80 35.87,31.93 35.90,32.05 36.0,32.2 36.10,32.45 36.3,32.4 36.75,32.42 36.8,32.65 36.5,32.9 36.1,33.1 35.70,33.33 36.0,34.0 36.4,34.6 36.8,35.4 38.2,36.0 39.1,35.9 39.6,35.2 38.6,34.2 37.6,33.2 37.0,32.0 36.6,30.8 35.9,29.8
+kingdom|Philistia|6|34.5,31.55|~philistia-east 33.9,31.4
+kingdom|Phoenicia|5|35.45,33.75|~israel-tyre 36.0,34.0 36.2,34.7 35.6,34.7 34.9,33.3
 kingdom|Egypt|3|30.9,28.0|29.0,31.6 32.6,31.4 33.8,31.2 33.6,30.0 32.8,29.6 33.6,28.0 34.2,26.0 33.6,24.0 32.4,24.0 31.6,26.5 30.0,28.0 28.8,30.4
 kingdom|Assyria|8|43.0,36.0|41.8,36.8 43.6,37.0 44.4,36.0 43.6,35.0 42.6,35.2
-divided|Israel|1|35.25,32.4|34.5,32.0 34.85,31.95 35.05,31.9 35.25,31.9 35.54,31.85 35.7,31.83 35.85,31.85 35.98,32.1 36.0,32.35 36.3,32.55 35.9,32.75 35.75,33.0 35.72,33.32 35.32,33.27 35.1,33.05 34.8,32.6
-divided|Judah|2|35.05,31.45|34.85,31.95 35.05,31.9 35.25,31.9 35.54,31.85 35.5,31.46 35.42,31.05 35.2,30.5 35.0,29.5 34.42,30.6 34.3,31.0 34.5,31.25 34.7,31.45 34.85,31.65
-divided|Philistia|6|34.52,31.6|34.3,31.95 34.74,31.9 34.85,31.79 34.85,31.65 34.7,31.45 34.4,31.2 34.0,31.3
-divided|Phoenicia|5|35.4,33.55|34.9,33.05 35.1,33.05 35.32,33.27 35.6,33.4 36.0,34.0 36.2,34.7 35.6,34.7
-divided|Aram (Damascus)|4|36.6,33.3|35.72,33.32 35.75,33.0 35.9,32.75 36.3,32.55 36.9,32.5 37.8,33.2 37.8,34.2 36.6,34.2 36.1,33.8
-divided|Ammon|8|36.12,31.93|35.85,31.85 35.85,32.0 35.98,32.1 36.1,32.3 36.4,32.0 36.3,31.7 35.95,31.7
-divided|Moab|7|35.8,31.3|35.54,31.8 35.7,31.83 35.85,31.85 35.95,31.7 36.05,31.2 35.95,30.95 35.7,30.93 35.47,30.98 35.53,31.4
-divided|Edom|3|35.55,30.5|35.47,30.98 35.7,30.93 35.95,30.95 35.9,30.5 35.6,29.9 35.2,29.6 35.0,29.5 35.2,30.5 35.42,30.95
+divided|Israel|1|35.25,32.4|~israel-judah 35.64,31.798 35.70,31.805 35.80,31.815 35.90,31.80 35.87,31.93 35.90,32.05 36.0,32.2 36.10,32.45 36.05,32.6 35.85,32.72 35.75,33.0 ~israel-tyre- 34.7,32.6 34.55,32.05
+divided|Judah|2|35.05,31.45|34.90,31.97 34.96,31.87 35.07,31.89 35.20,31.90 35.29,31.885 35.36,31.83 35.545,31.80 35.5,31.46 35.38,31.0 35.13,30.90 34.85,30.76 34.52,30.57 34.42,30.57 34.33,30.68 34.2,31.0 34.45,31.25 34.68,31.47 34.83,31.62 34.87,31.80 34.82,31.92
+divided|Philistia|6|34.52,31.6|~philistia-east 33.9,31.4
+divided|Phoenicia|5|35.4,33.55|~israel-tyre 36.0,34.0 36.2,34.7 35.6,34.7 34.9,33.3
+divided|Aram (Damascus)|4|36.6,33.3|35.70,33.33 35.75,33.0 35.85,32.72 36.05,32.6 36.10,32.45 36.9,32.4 37.8,33.2 37.8,34.2 36.6,34.2 36.0,34.0
+divided|Ammon|8|36.17,31.93|~ammon-west 36.3,31.6 36.45,31.95 36.3,32.35
+divided|Moab|7|35.8,31.35|35.545,31.80 35.64,31.798 35.70,31.805 35.80,31.815 35.90,31.80 35.97,31.70 35.97,31.47 36.1,31.2 ~moab-south- 35.5,31.25
+divided|Edom|3|35.55,30.5|~moab-south 35.9,30.4 35.6,29.8 35.2,29.5 ~edom-west-
 assyria|Assyrian empire|8|40.6,35.6|31.0,31.4 34.2,31.35 34.45,31.6 34.9,32.0 35.3,31.9 35.55,31.9 35.6,31.0 35.9,30.6 36.8,32.0 38.4,33.8 41.0,33.6 43.6,31.6 46.0,30.4 48.0,30.2 48.0,31.8 47.4,33.8 48.4,35.0 46.8,36.8 44.4,37.6 41.8,38.4 38.6,38.4 36.4,38.2 34.4,37.4 33.4,36.0 35.5,35.0 34.2,32.0 31.0,31.9 29.4,31.4 29.6,29.0 31.2,26.6 32.4,25.0 33.2,25.4 32.6,27.4 31.6,29.4 32.4,30.4
-assyria|Judah|2|35.05,31.4|34.9,31.95 35.3,31.9 35.55,31.85 35.5,31.46 35.42,31.05 35.0,30.8 34.5,31.0 34.6,31.35 34.8,31.6
+assyria|Judah|2|35.05,31.4|34.90,31.95 34.96,31.87 35.07,31.89 35.20,31.92 35.29,31.91 35.545,31.88 35.5,31.46 35.38,31.0 35.13,30.90 34.85,30.76 34.5,30.9 34.45,31.25 34.68,31.47 34.83,31.62 34.87,31.80
 assyria|Urartu|5|43.2,39.2|40.4,39.0 42.0,40.4 45.0,40.6 46.0,39.0 45.0,38.0 42.4,38.4
 assyria|Elam|6|49.8,31.8|48.2,31.6 47.8,33.4 49.4,33.2 52.6,30.6 52.0,28.8 50.2,29.8 48.4,30.6
 assyria|Lydia|4|28.4,38.6|26.8,39.4 29.6,39.6 30.4,38.4 28.8,37.6 27.0,37.8
 babylon|Babylonian empire|5|41.0,34.0|34.0,31.2 34.6,30.0 35.0,29.4 37.0,28.4 38.6,27.4 39.4,28.6 41.6,30.8 45.0,30.0 48.0,29.8 48.6,31.4 46.2,33.6 44.4,35.0 42.6,36.6 40.6,37.2 37.6,37.4 35.6,37.4 33.6,36.8 33.6,36.0 35.4,35.0 34.0,32.4
-babylon|Media|4|47.6,37.0|36.6,39.0 40.6,41.0 45.0,40.4 49.0,38.0 53.0,36.4 57.0,36.0 57.0,33.0 53.0,31.6 49.4,32.4 46.4,33.8 44.6,35.2 42.8,36.8 40.6,37.4 37.8,37.6
-babylon|Lydia|6|30.0,38.8|26.0,40.6 31.0,41.4 34.4,41.8 36.4,39.0 33.6,38.0 30.4,37.4 27.0,37.0
+babylon|Media|4|47.6,37.0|~halys 36.6,37.8 40.6,37.4 42.8,36.8 44.6,35.2 46.4,33.8 49.4,32.4 53.0,31.6 57.0,33.0 57.0,36.0 53.0,36.4 49.0,38.0 45.0,40.4 41.5,41.4 38.0,41.3
+babylon|Lydia|6|30.0,38.8|26.0,40.6 31.0,41.6 34.4,42.2 ~halys 33.6,37.6 30.4,37.0 28.6,36.9 26.6,36.9 25.8,38.6
 babylon|Egypt|3|30.9,28.0|25.0,31.8 32.6,31.4 34.0,31.2 33.8,30.0 32.8,29.6 33.6,28.0 34.6,25.6 33.6,24.0 32.4,24.0 31.6,26.5 30.0,28.0 28.0,30.4
 persia|Persian empire|4|44.0,35.4|=persia
 greece|Alexander's empire|6|44.0,35.4|=alexander
 maccabees|Hasmonean kingdom|2|35.12,32.0|=hasmonean
 herod|Herod's kingdom|1|35.12,32.0|=herod
-jesus|Judea (Pilate)|2|35.02,31.62|34.4,31.9 34.93,32.1 35.25,32.07 35.55,32.05 35.53,31.77 35.48,31.46 35.42,31.3 35.1,31.2 34.8,31.2 34.35,31.35
-jesus|Samaria (Pilate)|2|35.2,32.27|34.4,32.0 34.93,32.1 35.25,32.07 35.55,32.05 35.55,32.35 35.42,32.42 35.2,32.5 35.0,32.55 34.7,32.6
-jesus|Galilee (Antipas)|1|35.36,32.82|35.08,32.7 35.2,32.5 35.42,32.42 35.42,32.55 35.55,32.68 35.64,32.9 35.61,33.05 35.35,33.05 35.2,32.95 35.15,32.8
-jesus|Perea (Antipas)|1|35.7,31.85|35.55,32.4 35.7,32.38 35.8,32.2 35.85,31.9 35.8,31.6 35.6,31.52 35.573,31.466 35.53,31.77 35.55,32.05
-jesus|Decapolis|4|35.93,32.45|35.55,32.35 35.42,32.42 35.42,32.55 35.55,32.68 35.64,32.78 35.9,32.72 36.2,32.6 36.1,32.2 36.0,31.9 35.85,31.9 35.8,32.2 35.7,32.38 35.55,32.4
-jesus|Philip|5|36.2,33.0|35.64,32.78 35.9,32.72 36.2,32.6 36.7,32.6 36.8,32.95 36.4,33.2 35.9,33.35 35.65,33.3 35.61,33.05 35.64,32.9
-jesus|Syria (Rome)|7|35.5,33.42|34.9,32.55 35.0,32.55 35.2,32.5 35.08,32.7 35.15,32.8 35.2,32.95 35.35,33.05 35.61,33.05 35.65,33.3 35.9,33.35 36.4,33.2 36.8,33.8 36.4,34.6 35.4,34.6
-jesus|Nabateans|8|35.7,30.7|35.573,31.466 35.6,31.52 35.8,31.6 36.0,31.9 36.1,32.2 36.2,32.6 36.7,32.6 37.4,32.0 37.2,30.0 36.6,28.0 35.2,28.0 34.9,29.4 34.2,29.8 33.8,30.9 34.4,31.2 34.8,31.2 35.1,31.2 35.42,31.3 35.48,31.46
-church|Asia|2|28.6,38.7|25.8,40.4 27.6,40.4 29.0,40.0 30.4,39.4 31.0,38.4 30.0,37.4 28.6,36.8 27.0,36.4 25.6,38.0
-church|Bithynia and Pontus|5|33.0,41.2|27.6,40.4 28.8,41.3 31.4,41.6 35.0,42.4 38.0,41.4 36.4,40.6 34.4,40.8 32.4,40.8 30.4,39.8 29.0,40.0
-church|Galatia|3|32.7,39.3|30.4,39.8 32.4,40.8 34.4,40.8 35.4,40.4 34.6,39.0 34.2,37.6 33.0,37.0 31.4,37.4 30.0,37.4 31.0,38.4 30.4,39.4
-church|Cappadocia|1|37.0,38.8|34.6,39.0 35.4,40.4 36.4,40.6 38.0,41.0 39.8,40.0 39.0,38.4 37.2,37.8 35.6,37.6 34.2,37.6
-church|Cilicia and Syria|4|36.6,35.8|33.0,37.0 34.2,37.6 35.6,37.6 37.2,37.8 38.2,37.4 39.0,36.0 38.0,34.8 36.8,33.2 35.7,33.2 35.1,33.0 34.8,34.0 35.0,36.2 34.0,36.0
-church|Lycia and Pamphylia|6|30.6,36.9|28.6,36.8 30.0,37.4 31.4,37.4 32.2,37.0 31.4,36.2 29.4,35.8 28.4,36.4
-church|Macedonia|1|22.2,41.0|19.2,41.6 21.4,42.0 23.4,41.8 24.8,41.4 24.6,40.6 24.4,39.6 22.8,39.8 21.0,39.8 19.4,40.4
-church|Achaia|5|22.2,38.4|19.8,39.8 21.0,39.8 22.8,39.8 24.0,39.0 25.6,37.6 24.0,35.9 21.4,36.2 20.0,38.2
-church|Thrace|7|26.0,42.0|23.4,41.8 24.4,42.8 27.8,42.9 28.6,41.2 26.4,40.2 24.8,40.8 24.8,41.4
-church|Illyricum|3|17.6,43.8|13.8,45.4 16.6,45.2 19.6,43.6 20.4,42.2 19.4,41.6 16.0,42.6 14.0,44.0
+jesus|Judea (Pilate)|2|35.02,31.62|=jesus-judea
+jesus|Samaria (Pilate)|2|35.2,32.27|=jesus-samaria
+jesus|Galilee (Antipas)|1|35.33,32.86|=jesus-galilee
+jesus|Perea (Antipas)|1|35.72,31.87|=jesus-perea
+jesus|Decapolis|4|35.95,32.45|=jesus-decapolis
+jesus|Philip|5|36.2,33.0|=jesus-philip
+jesus|Syria (Rome)|7|35.5,33.42|=jesus-syria
+jesus|Nabateans|8|35.7,30.7|=jesus-nabatea
+church|Asia|2|28.6,38.7|~asia-lycia ~asia-galatia- 28.9,40.3 27.9,40.3 27.5,40.6 25.6,40.0 25.6,37.6 27.0,36.4
+church|Bithynia and Pontus|5|33.0,41.2|~bithynia-south 36.9,40.85 37.5,41.0 37.5,41.6 35.0,42.4 31.4,41.6 29.1,41.3 28.8,40.8 27.9,40.5
+church|Galatia|3|32.6,39.2|~asia-galatia ~galatia-lycia ~galatia-cilicia ~galatia-cappadocia- 35.0,41.35 34.0,41.0 32.7,40.3
+church|Cappadocia|1|37.0,38.8|~galatia-cappadocia ~cappadocia-cilicia 38.9,38.4 38.4,39.0 39.3,39.7 38.6,40.3 36.9,40.85
+church|Cilicia and Syria|4|36.6,35.8|~galatia-cilicia ~cappadocia-cilicia 37.9,37.0 38.1,36.4 38.5,35.8 38.0,35.0 37.4,34.1 36.9,33.4 36.2,33.3 35.7,33.4 35.55,33.1 35.1,33.0 34.9,32.63 34.6,33.4 35.2,35.6 34.0,36.0 32.0,36.2
+church|Lycia and Pamphylia|6|30.6,36.7|~asia-lycia ~galatia-lycia 32.0,36.2 30.6,35.9 28.4,36.1
+church|Macedonia|1|22.0,41.0|~macedonia-thrace 23.8,39.6 ~macedonia-achaia- 19.1,41.8 20.0,42.05
+church|Achaia|5|22.2,38.4|~macedonia-achaia 24.0,39.0 25.6,37.6 24.0,35.9 21.4,36.2 19.6,38.2
+church|Thrace|7|25.6,42.2|~macedonia-thrace- 23.2,42.85 24.4,42.95 27.4,42.95 28.6,42.6 29.1,41.3 28.0,40.8 26.2,40.0
+church|Illyricum|3|17.6,44.0|13.6,45.1 14.6,45.45 17.8,44.75 20.3,44.75 20.3,42.05 19.1,41.8 16.0,42.4 14.0,43.8
 church|Italy|2|13.6,42.4|7.6,43.8 7.0,45.6 9.6,46.4 13.6,46.2 13.6,45.0 14.0,43.4 16.4,42.0 18.8,40.2 17.0,38.6 15.7,37.8 12.0,40.6 10.0,42.2
-church|Judea|2|35.0,31.7|34.9,33.0 35.6,33.2 36.6,32.7 36.0,32.2 35.8,31.6 35.5,31.0 34.6,31.2 34.2,31.4 34.6,32.4
+church|Judea|2|35.0,31.7|=judea
 church|Egypt|3|30.4,29.0|25.0,31.9 32.6,31.4 34.2,31.3 34.0,30.2 32.8,29.6 33.6,28.0 35.4,24.0 32.4,23.8 31.6,26.5 29.8,28.0 27.0,30.0
 church|Cyrene|4|22.4,32.2|19.8,31.0 19.8,33.2 23.4,33.2 25.0,31.9 24.0,30.8
 church|Cyprus|6|33.0,34.98|32.0,34.4 34.8,34.4 34.8,35.9 32.0,35.6
 church|Crete|7|24.6,35.2|23.3,34.7 26.5,34.7 26.5,35.8 23.3,35.8
+church|Nabateans|8|36.6,30.4|=jesus-nabatea
 `,
 
 /* Journeys.  # id | name | group | passage | about

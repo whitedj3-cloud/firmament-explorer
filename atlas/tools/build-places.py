@@ -10,7 +10,7 @@ SOURCES is a folder holding
 """
 import collections, json, math, re, sys
 from pathlib import Path
-from shapely.geometry import box, shape
+from shapely.geometry import Polygon, box, shape
 from shapely.ops import linemerge, unary_union
 
 SRC, OUT = Path(sys.argv[1]), Path(__file__).resolve().parent.parent
@@ -140,6 +140,30 @@ for name, file, tol in (("persia", "persian_extent/extent_of_the_persian_empire"
     g = unary_union([shape(f["geometry"]).buffer(0) for f in json.load(open(S / f"{file}.geojson"))["features"] if f["geometry"]])
     g = g.intersection(box(-8, 11.5, 60, 48)).simplify(tol)
     shapes[name] = [flat(p.exterior.coords) for p in getattr(g, "geoms", [g]) if p.area > (0.02 if tol > 0.01 else 0.001)]
+# The lands of Jesus' day: Herod's kingdom as the source draws it, cut where it was divided after his death.
+# The cuts are drawn by hand from Josephus and the cities of the Decapolis.
+herod = unary_union([shape(f["geometry"]).buffer(0) for f in json.load(open(S / "herod/herods_kingdom.geojson"))["features"]])
+poly = lambda text: Polygon([tuple(map(float, p.split(","))) for p in text.split()])
+decapolis = poly("35.42,32.42 35.44,32.56 35.56,32.62 35.575,32.70 35.62,32.72 35.64,32.81 35.75,32.82 35.9,32.74 36.2,32.62 36.15,32.2 36.1,31.9 35.95,31.85 35.87,31.95 35.8,32.1 35.72,32.36 35.66,32.40 35.56,32.38")
+gaza = poly("34.1,31.2 34.1,31.6 34.5,31.6 34.6,31.45 34.5,31.25")
+rest = herod.difference(decapolis).difference(gaza)
+cuts = {
+    "judea": "34.0,31.0 34.0,32.05 34.7,32.12 34.93,32.1 35.25,32.07 35.55,32.05 35.545,31.77 35.48,31.46 35.45,31.0",
+    "samaria": "34.5,32.05 34.7,32.12 34.93,32.1 35.25,32.07 35.55,32.05 35.555,32.36 35.42,32.42 35.3,32.47 35.2,32.5 35.05,32.58 34.9,32.63 34.7,32.63",
+    "galilee": "34.9,32.63 35.05,32.58 35.2,32.5 35.3,32.47 35.42,32.42 35.6,32.6 35.62,32.75 35.625,32.9 35.61,33.02 35.5,33.09 35.0,33.3",
+    "perea": "35.545,31.77 35.55,32.05 35.555,32.42 35.8,32.42 36.2,31.95 36.0,31.3 35.573,31.40 35.5,31.5",
+    "philip": "35.62,32.60 35.62,32.75 35.625,32.9 35.61,33.02 35.5,33.09 35.4,33.5 37.0,33.5 37.0,32.4 35.8,32.6",
+}
+lands = {k: rest.intersection(poly(v)) for k, v in cuts.items()}
+held = unary_union([herod.difference(gaza), decapolis])
+lands["decapolis"] = decapolis
+lands["syria"] = unary_union([poly("34.7,32.63 34.9,32.63 35.6,32.7 36.0,33.0 36.6,32.9 36.9,33.4 36.8,33.9 36.4,34.6 35.4,34.6 34.9,33.3"), gaza]).difference(held)
+lands["nabatea"] = poly("35.0,31.3 35.5,31.5 36.0,31.9 36.5,32.8 37.0,32.8 37.4,32.0 37.2,30.0 36.6,28.0 35.2,28.0 34.9,29.4 34.2,29.8 33.8,30.9 34.4,31.2").difference(held).difference(gaza)
+lands = {f"jesus-{k}": g for k, g in lands.items()}
+lands["judea"] = unary_union([lands[f"jesus-{k}"].buffer(0.004) for k in ("judea", "samaria", "galilee", "perea")]).buffer(-0.004)
+for name, g in lands.items():
+    g = g.simplify(0.003)
+    shapes[name] = [flat(p.exterior.coords) for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon" and p.area > 0.002]
 js = lambda v: json.dumps(v, separators=(",", ":"))
 (OUT / "lines.js").write_text(
     "/* Rivers: OpenBible.info (OpenStreetMap, ODbL) and Natural Earth. Roads and borders: Ancient World Mapping Center, ODbL 1.0.\n"
