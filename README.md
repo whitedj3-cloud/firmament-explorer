@@ -82,3 +82,5 @@ node tools/check-data.js
 ## Bible Timeline
 
 The [`timeline`](timeline/) folder holds a companion app: every chapter of the Bible placed by date. Open `timeline/index.html`.
+
+The [`atlas`](atlas/) folder holds another: the places, journeys and kingdoms of the Bible on a relief map. Open `atlas/index.html`.

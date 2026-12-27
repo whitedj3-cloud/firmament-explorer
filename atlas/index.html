@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Bible Atlas</title>
+  <meta name="claude:search" content="An interactive atlas of the Bible on a painted relief map. Find about 1,280 places, see how sure each site is, and read every verse that names it. Follow journeys such as the exodus and Paul's voyages, see the kingdoms of thirteen periods, map the places of any book or chapter, show Roman roads, measure distances and print a map.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bible Atlas</h1>
+    <nav aria-label="Tools">
+      <button data-panel="places" aria-expanded="false">Places</button>
+      <button data-panel="journeys" aria-expanded="false">Journeys</button>
+      <button data-panel="eras" aria-expanded="false">Eras</button>
+      <button data-panel="books" aria-expanded="false">Books</button>
+      <button data-panel="guide" aria-expanded="false">Guide</button>
+    </nav>
+    <div class="search">
+      <input id="search" type="search" placeholder="Place or passage, e.g. Acts 16" autocomplete="off" aria-label="Find a place, journey, era or passage">
+      <ul id="results" hidden></ul>
+    </div>
+  </header>
+
+  <main>
+    <p id="title" aria-hidden="true"></p>
+    <canvas id="map" tabindex="0" role="img" aria-label="Map. Use the search box or the lists above to open places."></canvas>
+    <div id="filter" hidden><span></span><button aria-label="Show every place again">Clear</button></div>
+    <div id="zoom">
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+    </div>
+    <div id="bar">
+      <button id="view-land" title="Show Israel and its neighbours">The land</button>
+      <button id="view-world" title="Show the whole Bible world">Bible world</button>
+      <button id="roads" aria-pressed="false" title="Show Roman roads, from 63 BC onward">Roman roads</button>
+      <button id="measure" aria-pressed="false" title="Measure between points">Measure</button>
+      <button id="light" aria-pressed="false" title="Switch to a light map">Light map</button>
+      <button id="print" title="Print this map on white paper">Print</button>
+    </div>
+    <div id="ruler" hidden><span aria-live="polite"></span><button id="undo">Undo</button><button id="finish">Done</button></div>
+    <div id="scale" aria-hidden="true"><span></span><i></i></div>
+    <p id="credit" aria-hidden="true">Places: OpenBible.info (CC BY 4.0). Relief: Terrain Tiles on AWS. Coasts, roads and some borders: Ancient World Mapping Center (ODbL). Rivers: OpenStreetMap contributors and Natural Earth.</p>
+  </main>
+
+  <section id="panel-places" class="panel" aria-label="Places" hidden></section>
+  <section id="panel-journeys" class="panel" aria-label="Journeys" hidden></section>
+  <section id="panel-eras" class="panel" aria-label="Eras" hidden></section>
+  <section id="panel-books" class="panel" aria-label="Books" hidden></section>
+  <section id="panel-guide" class="panel" aria-label="Guide" hidden>
+    <h2>Guide</h2>
+    <ul>
+      <li><b>Move:</b> drag the map. Zoom with the wheel, a pinch, or + and −. More places appear as you zoom in.</li>
+      <li><b>Open a place:</b> tap its mark or name to see what happened there, how sure the site is, and every verse that names it. Tap a verse to read it.</li>
+      <li><b>Journeys:</b> follow a route stop by stop with Previous and Next, or the left and right arrow keys.</li>
+      <li><b>Eras:</b> see who held the land in thirteen periods, with the places named in the passages of that time.</li>
+      <li><b>Books:</b> map the places in one book, or in one chapter.</li>
+      <li><b>Measure:</b> tap two or more points for the distance and walking time.</li>
+      <li><b>Find:</b> type a place, or a passage such as <i>Acts 16</i>. Press / to jump to the box.</li>
+    </ul>
+    <h3>How sure is each site?</h3>
+    <p class="key"><i class="mark g0"></i> <b>Well established</b><br>Most scholars agree.</p>
+    <p class="key"><i class="mark g1"></i> <b>Likely</b><br>The leading view, with some doubt.</p>
+    <p class="key"><i class="mark g2"></i> <b>Uncertain</b><br>One suggestion among several, or a guess at the area.</p>
+    <p>The grades come from OpenBible.info, which weighed the opinions of many Bible atlases and dictionaries. Where there are other serious proposals, the card lists them and the map shows them.</p>
+    <h3>What to keep in mind</h3>
+    <p>Borders are approximate. Ancient kingdoms rarely had fixed lines, and outlines for the tribes are drawn from the boundary and town lists in Joshua 13–19. The lands of Jesus’ day and the Roman provinces follow the Ancient World Mapping Center. Journey lines follow likely roads and sea lanes between the places the Bible names. Distances are measured along straight lines, so real journeys were longer.</p>
+    <p>Dates follow the same framework as the Bible Timeline: an exodus in 1446 BC and the crucifixion in AD 30.</p>
+    <p class="fine">Places: adapted from <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener">OpenBible.info</a> (CC BY 4.0). Relief: Terrain Tiles on AWS, from SRTM, GMTED and ETOPO1 (NASA, USGS and NOAA). Coasts, Roman roads and some borders: <a href="https://github.com/AWMC/geodata" target="_blank" rel="noopener">Ancient World Mapping Center</a> (ODbL). Rivers: OpenStreetMap contributors (ODbL) and Natural Earth. Scripture: Berean Standard Bible (public domain); links open the ESV. Borders, place positions and notes were compared with Carl G. Rasmussen, <cite>Zondervan Atlas of the Bible</cite> (rev. ed., 2010); its maps and wording are not used here. Notes are short study aids; check a fuller source before quoting them. An independent project and a companion to the Bible Timeline.</p>
+  </section>
+
+  <aside id="card" aria-live="polite" hidden></aside>
+
+  <script src="data.js"></script>
+  <script src="places.js"></script>
+  <script src="lines.js"></script>
+  <script src="text.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
