@@ -27,7 +27,7 @@ gath-1|A chief Philistine city and the home of Goliath. David twice took refuge 
 heshbon|The capital of Sihon the Amorite, taken by Israel under Moses before they crossed the Jordan.
 shiloh|The tabernacle stood here in the days of the judges. Hannah prayed here and Samuel grew up here. Jeremiah later used its ruins as a warning to Jerusalem.
 gilgal-1|Israel's first camp west of the Jordan, marked by twelve stones from the river. Saul was confirmed as king here, and later rejected here.
-ai-1|Israel was beaten here because of Achan's sin, then took the city by an ambush. The usual site, et-Tell, seems to have been empty in Joshua's day, so other sites nearby are also proposed.
+ai-1|Israel was beaten here because of Achan's sin, then took the city by an ambush. The usual site, et-Tell, seems to have been empty in Joshua's day, so other sites nearby are also proposed, above all Khirbet el-Maqatir.
 mizpah-3|A gathering place in Benjamin. Samuel led Israel in repentance here. After Jerusalem fell, Gedaliah governed from here until he was murdered.
 nazareth|A small Galilean village, never mentioned in the Old Testament, where Jesus grew up. Its synagogue drove him out when he claimed to fulfil Isaiah 61.
 mount-sinai|God met Moses here in the burning bush, then gave Israel the law and the covenant. Jebel Musa is the traditional site. Others have been suggested in Sinai, the Negev and Arabia.
@@ -342,8 +342,8 @@ judah-dan|35.104,31.814 35.051,31.786 34.99,31.758 34.94,31.778 34.91,31.79 34.8
 dan-ephraim|34.55,32.14 34.77,32.12 34.93,32.115 34.98,32.10 35.02,32.0 35.03,31.93 35.0,31.90 34.90,31.88 34.905,31.845 34.95,31.85 34.96,31.882 35.0,31.886 35.084,31.888
 benjamin-north|35.084,31.888 35.115,31.88 35.19,31.89 35.205,31.965 35.24,31.975 35.31,31.965 35.36,31.93 35.42,31.888 35.545,31.88
 ephraim-north|34.55,32.14 34.77,32.12 34.895,32.127 35.05,32.15 35.225,32.107 35.267,32.177 35.371,32.18 35.385,32.13 35.43,32.0 35.45,31.91 35.545,31.90
-manasseh-north|34.75,32.62 34.95,32.64 35.10,32.62 35.20,32.52 35.28,32.44 35.34,32.45 35.40,32.46 35.47,32.42 35.55,32.35
-issachar-north|35.20,32.60 35.30,32.69 35.36,32.715 35.42,32.708 35.575,32.705
+manasseh-north|34.75,32.62 34.95,32.64 35.10,32.62 35.20,32.60 35.27,32.575 35.275,32.46 35.34,32.45 35.40,32.46 35.47,32.42 35.55,32.35
+issachar-north|35.27,32.575 35.30,32.69 35.36,32.715 35.42,32.708 35.575,32.705
 zebulun-west|35.10,32.62 35.09,32.70 35.17,32.755 35.20,32.81 35.30,32.87
 zebulun-east|35.36,32.715 35.38,32.80 35.30,32.87
 asher-east|35.30,32.87 35.27,33.05 35.32,33.27
@@ -389,10 +389,10 @@ exodus|Midian|8|36.2,28.4|34.9,29.6 35.8,29.8 37.4,29.0 37.6,27.0 36.2,26.6 35.0
 tribes|Asher|5|35.17,33.0|34.75,32.62 34.95,32.64 ~zebulun-west ~asher-east 35.4,33.6 35.1,33.6 34.9,33.1
 tribes|Naphtali|2|35.45,32.98|35.575,32.705 35.42,32.708 ~zebulun-east ~asher-east 35.55,33.27 ~huleh
 tribes|Dan (later)|6|36.0,33.3|35.55,33.27 35.72,33.33 35.72,33.2 35.62,33.2
-tribes|Zebulun|1|35.25,32.76|~zebulun-west ~zebulun-east- 35.30,32.69 35.20,32.60 35.20,32.52
-tribes|Issachar|4|35.43,32.58|35.55,32.35 35.47,32.42 35.40,32.46 35.34,32.45 35.28,32.44 35.20,32.52 ~issachar-north 35.56,32.5
+tribes|Zebulun|1|35.25,32.76|~zebulun-west ~zebulun-east- 35.30,32.69 35.27,32.575 35.20,32.60
+tribes|Issachar|4|35.43,32.58|35.55,32.35 35.47,32.42 35.40,32.46 35.34,32.45 35.275,32.46 ~issachar-north 35.56,32.5
 tribes|Manasseh (west)|3|35.18,32.33|~ephraim-north 35.55,32.1 ~manasseh-north-
-tribes|Manasseh (east)|3|36.17,32.75|35.72,33.2 35.85,33.3 36.1,33.1 36.5,32.9 36.8,32.65 36.75,32.42 36.3,32.4 ~gad-north- 35.625,32.9 35.61,33.0 35.62,33.2
+tribes|Manasseh (east)|3|36.17,32.75|35.72,33.2 35.72,33.33 35.80,33.43 35.90,33.43 36.12,33.15 36.5,32.9 36.8,32.65 36.75,32.42 36.3,32.4 ~gad-north- 35.625,32.9 35.61,33.0 35.62,33.2
 tribes|Ephraim|1|35.2,32.03|~ephraim-north ~benjamin-north- 35.0,31.886 34.96,31.882 34.95,31.85 34.905,31.845 34.90,31.88 35.0,31.90 35.03,31.93 35.02,32.0 34.98,32.10 34.93,32.115 34.77,32.12
 tribes|Dan|6|34.86,31.98|~judah-dan ~dan-ephraim
 tribes|Benjamin|7|35.3,31.87|~judah-north ~benjamin-north

@@ -135,17 +135,21 @@ for f in json.load(open(C / "roads/roads.geojson"))["features"]:
         roads[f["properties"]["Major_or_M"]].append(shape(f["geometry"]))
 shapes = {}
 S = C / "political_shading"
+poly = lambda text: Polygon([tuple(map(float, p.split(","))) for p in text.split()])
+# Ascalon stayed a free city, so it is cut out of the Hasmonean kingdom and Herod's. Drawn by hand.
+ascalon = poly("34.40,31.59 34.40,31.75 34.55,31.74 34.63,31.70 34.65,31.63 34.60,31.58 34.50,31.57")
 for name, file, tol in (("persia", "persian_extent/extent_of_the_persian_empire", 0.04), ("alexander", "alexanders_empire/alexanders_empire", 0.04),
                         ("hasmonean", "hasmonean/hasmonean_kingdom", 0.004), ("herod", "herod/herods_kingdom", 0.004)):
     g = unary_union([shape(f["geometry"]).buffer(0) for f in json.load(open(S / f"{file}.geojson"))["features"] if f["geometry"]])
+    if name in ("hasmonean", "herod"):
+        g = g.difference(ascalon)
     g = g.intersection(box(-8, 11.5, 60, 48)).simplify(tol)
     shapes[name] = [flat(p.exterior.coords) for p in getattr(g, "geoms", [g]) if p.area > (0.02 if tol > 0.01 else 0.001)]
 # The lands of Jesus' day: Herod's kingdom as the source draws it, cut where it was divided after his death.
 # The cuts are drawn by hand from Josephus and the cities of the Decapolis.
 herod = unary_union([shape(f["geometry"]).buffer(0) for f in json.load(open(S / "herod/herods_kingdom.geojson"))["features"]])
-poly = lambda text: Polygon([tuple(map(float, p.split(","))) for p in text.split()])
 decapolis = poly("35.42,32.42 35.44,32.56 35.56,32.62 35.575,32.70 35.62,32.72 35.64,32.81 35.75,32.82 35.9,32.74 36.2,32.62 36.15,32.2 36.1,31.9 35.95,31.85 35.87,31.95 35.8,32.1 35.72,32.36 35.66,32.40 35.56,32.38")
-gaza = poly("34.1,31.2 34.1,31.6 34.5,31.6 34.6,31.45 34.5,31.25")
+gaza = poly("34.1,31.2 34.1,31.6 34.5,31.6 34.6,31.45 34.5,31.25").union(ascalon)
 rest = herod.difference(decapolis).difference(gaza)
 cuts = {
     "judea": "34.0,31.0 34.0,32.05 34.7,32.12 34.93,32.1 35.25,32.07 35.55,32.05 35.545,31.77 35.48,31.46 35.45,31.0",

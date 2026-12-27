@@ -26,7 +26,7 @@ Double-click `index.html`. Nothing needs installing. On Windows, double-click `M
 
 - How sure each site is comes from OpenBible.info, which weighed many atlases and dictionaries: well established (75% and up), likely (40–74%) or uncertain. Other serious proposals are listed on the card and marked on the map.
 - The exodus follows the traditional southern route, dated 1446 BC. Most of its camps are uncertain.
-- Borders are approximate. Tribal lands are drawn by hand from the boundary and town lists in Joshua 13–19, and tested against where those towns lie. The lands of Jesus' day and the Roman provinces follow the Ancient World Mapping Center, with Herod's kingdom divided by hand from Josephus. Other kingdoms are drawn by hand.
+- Borders are approximate. Tribal lands are drawn by hand from the boundary and town lists in Joshua 13–19, and tested against where those towns lie. The lands of Jesus' day and the Roman provinces follow the Ancient World Mapping Center, with Herod's kingdom divided by hand from Josephus. Other kingdoms are drawn by hand. All were compared with Carl G. Rasmussen, *Zondervan Atlas of the Bible* (rev. ed., 2010); none of its maps or wording is used.
 - An era shows the places named in the passages about that time, so a place can be missing from an era in which it existed.
 - Coasts are drawn as they were about AD 200, the southern Dead Sea is filled and Lake Huleh is restored.
 - Notes are short study aids. Check a fuller source before quoting them.
